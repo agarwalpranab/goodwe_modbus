@@ -96,8 +96,9 @@ async def test_connection(
             print("-" * 70)
             for key, value in items:
                 sensor = sensor_defs.get(key)
-                display_key = (sensor.name if sensor and sensor.name
+                sensor_name = (sensor.name if sensor and sensor.name
                                else key.replace("_", " ").title())
+                display_key = f"{sensor_name} ({key})"
                 unit = sensor.unit if sensor and sensor.unit else ""
 
                 if value is None:
@@ -109,7 +110,7 @@ async def test_connection(
                 else:
                     formatted_value = str(value)
 
-                print(f"  {display_key:.<30} {formatted_value:>15} {unit}")
+                print(f"  {display_key:.<45} {formatted_value:>15} {unit}")
         
         print("\n" + "=" * 70)
         print("✅ Test completed successfully!")
